@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emedley – Student Performance Dashboard</title>
+<script>try{if(!localStorage.getItem("emedley_session")&&!sessionStorage.getItem("emedley_session"))location.replace("login.html")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="logo"><i></i>Emedley</div>
+  <nav id="nav">
+   <a data-view="dashboard" class="on">Dashboard</a>
+   <a data-view="students">Students profile</a>
+   <a data-view="mentors">Mentor info</a>
+   <a data-view="financial">Financial</a>
+   <a data-view="improvement">Improvement</a>
+   <a data-view="resources">Course resources</a>
+  </nav>
+  <div class="promo">Request to join teacher view approval for access.<br>
+   <button id="decline">Decline</button><button id="approve">Approve</button></div>
+  <nav><a id="reset">Reset data</a><a id="logout">Log out</a></nav>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h2 id="title">Dashboard</h2><small id="date"></small></div>
+   <div class="search"><input id="q" placeholder="Search student…"></div>
+   <button class="icon" id="theme" title="Toggle theme">☾</button>
+   <div class="rel"><button class="icon" id="bell" title="Notifications">🔔<em id="badge">3</em></button>
+    <div class="drop" id="drop" hidden></div></div>
+   <div class="user"><div class="av"></div><div><b>Maruf Hossen</b><span>Admin</span></div></div>
+  </div>
+
+  <section id="dashboard" class="view">
+   <div class="hero">
+    <small>Academic Year 2022-2023</small>
+    <h1>Overall Student Performance Dashboard Of ABC School for Class 10</h1>
+    <button id="access">Get Access</button>
+    <div class="bars"><i style="height:50px"></i><i style="height:80px"></i><i style="height:65px"></i><i style="height:100px"></i></div>
+   </div>
+   <div class="stats" id="stats"></div>
+   <div class="row">
+    <div class="box">
+     <div class="hd"><b>Teacher</b><div class="tabs" id="tabs"><button data-n="16">1H</button><button data-n="12">4H</button><button class="on" data-n="20">1D</button><button data-n="10">1W</button><button data-n="7">1M</button></div></div>
+     <svg id="chart" viewBox="0 0 640 220"></svg>
+    </div>
+    <div class="box" id="sliders"></div>
+   </div>
+   <div class="box tbl">
+    <div class="hd"><b>Visualize Your Academic Success</b><button class="btn" id="sort">Sort by marks</button></div>
+    <table><thead><tr><th>Name</th><th>Students ID</th><th>Group</th><th>Mark-sheet</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+   </div>
+  </section>
+
+  <section id="students" class="view" hidden>
+   <div class="box">
+    <div class="hd"><b>Add a student</b></div>
+    <form id="form" class="form">
+     <input id="fn" placeholder="Full name" required>
+     <select id="fg"><option>Science</option><option>Commerce</option><option>Arts</option></select>
+     <input id="fm" type="number" min="0" max="100" placeholder="Marks %" required>
+     <button class="btn" type="submit">Add student</button>
+    </form>
+   </div>
+   <div class="box tbl"><div class="hd"><b>All students</b><small id="count"></small></div>
+    <table><thead><tr><th>Name</th><th>ID</th><th>Group</th><th>Marks</th><th>Status</th><th></th></tr></thead><tbody id="srows"></tbody></table></div>
+  </section>
+
+  <section id="mentors" class="view" hidden><div class="grid" id="mgrid"></div></section>
+
+  <section id="financial" class="view" hidden>
+   <div class="stats" id="fstats"></div>
+   <div class="box"><div class="hd"><b>Fee collection by month</b></div><svg id="fchart" viewBox="0 0 640 220"></svg></div>
+  </section>
+
+  <section id="improvement" class="view" hidden><div class="box" id="imp"></div></section>
+  <section id="resources" class="view" hidden><div class="grid" id="cgrid"></div></section>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
